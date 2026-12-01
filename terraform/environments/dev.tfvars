@@ -1,3 +1,3 @@
-resource_group_name  = "rg-terraformstate2"
+resource_group_name  = "rg-terraform-iac"
 location             = "East US"
 storage_account_name = "storageinfrasascodethi"

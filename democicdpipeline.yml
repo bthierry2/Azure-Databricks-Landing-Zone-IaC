@@ -4,13 +4,59 @@ trigger:
 pool:
   vmImage: "ubuntu-latest"
 
+variables:
+  terraformDirectory: "terraform"
+
 steps:
-  - task: AzureCLI@2
+  - task: TerraformInstaller@1
+    displayName: "Install Terraform"
+    inputs:
+      terraformVersion: latest
+
+  - task: azureCLI@2
+    displayName: "Terraform Init"
     inputs:
       azuresubscription: "IaC App registration"
       scriptType: bash
       scriptLocation: "inlineScript"
-      inlineScript: echo "Deploying demo application.. "
-        az account show --output json
-        echo "test completed successfully."
-        az group list --output table
+      inlineScript: echo "Initializing Terraform.... "
+        cd $(terraformDirectory)
+        terraform init \
+        -backend-config="storage_account_name=terraformstateiacthi" \
+        -backend-config="container_name=terraformstate" \
+        -backend-config="key=tfstate" \
+        -backend-config="resource_group_name=rg-terraformstate"
+        echo "Terraform Init Completed............"
+
+  - task: azureCLI@2
+    displayName: "Terraform Plan"
+    inputs:
+      azuresubscription: "IaC App registration"
+      scriptType: bash
+      scriptLocation: "inlineScript"
+      inlineScript: echo "Running Terraform Plan.... "
+        cd $(terraformDirectory)
+        terraform plan -var-file ./environments/dev.tfvars
+        echo "Terraform Plan Completed............"
+
+  - task: azureCLI@2
+    displayName: "Terraform Plan"
+    inputs:
+      azuresubscription: "IaC App registration"
+      scriptType: bash
+      scriptLocation: "inlineScript"
+      inlineScript: echo "Running Terraform Plan.... "
+        cd $(terraformDirectory)
+        terraform plan -var-file ./environments/dev.tfvars
+        echo "Terraform Plan Completed............"
+
+  - task: azureCLI@2
+    displayName: "Terraform Apply"
+    inputs:
+      azuresubscription: "IaC App registration"
+      scriptType: bash
+      scriptLocation: "inlineScript"
+      inlineScript: echo "Running Terraform Plan.... "
+        cd $(terraformDirectory)
+        terraform apply -var-file ./environments/dev.tfvars -auto-approve
+        echo "Terraform Apply Completed............"

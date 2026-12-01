@@ -17,37 +17,40 @@ steps:
     displayName: "Terraform Init"
     inputs:
       azuresubscription: "IaC App registration"
-      scriptType: bash
+      scriptType: "bash"
       scriptLocation: "inlineScript"
-      inlineScript: echo "Initializing Terraform.... "
+      inlineScript: |
+        echo "Initializing Terraform.... "
         cd $(terraformDirectory)
         terraform init \
         -backend-config="storage_account_name=terraformstateiacthi" \
-        -backend-config="container_name=terraformstate" \
+        -backend-config="container_name=terraformstatee" \
         -backend-config="key=tfstate" \
         -backend-config="resource_group_name=rg-terraformstate"
         echo "Terraform Init Completed............"
 
   - task: azureCLI@2
-    displayName: "Terraform Plan"
+    displayName: "Terraform Validate"
     inputs:
       azuresubscription: "IaC App registration"
-      scriptType: bash
+      scriptType: "bash"
       scriptLocation: "inlineScript"
-      inlineScript: echo "Running Terraform Plan.... "
+      inlineScript: |
+        echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform plan -var-file ./environments/dev.tfvars
-        echo "Terraform Plan Completed............"
+        terraform validate
+        echo "Terraform Validate Completed............"
 
   - task: azureCLI@2
     displayName: "Terraform Plan"
     inputs:
       azuresubscription: "IaC App registration"
-      scriptType: bash
+      scriptType: "bash"
       scriptLocation: "inlineScript"
-      inlineScript: echo "Running Terraform Plan.... "
+      inlineScript: |
+        echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform plan -var-file="./environments/dev.tfvars"
+        terraform plan -var-file='./environments/dev.tfvars'
         echo "Terraform Plan Completed............"
 
   - task: azureCLI@2
@@ -56,7 +59,8 @@ steps:
       azuresubscription: "IaC App registration"
       scriptType: bash
       scriptLocation: "inlineScript"
-      inlineScript: echo "Running Terraform Plan.... "
+      inlineScript: |
+        echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
         terraform destroy -var-file="./environments/dev.tfvars" -auto-approve
         echo "Terraform Apply Completed............"

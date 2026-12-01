@@ -24,7 +24,7 @@ steps:
         cd $(terraformDirectory)
         terraform init \
         -backend-config="storage_account_name=terraformstateiacthi" \
-        -backend-config="container_name=terraformstatee" \
+        -backend-config="container_name=terraformstate" \
         -backend-config="key=tfstate" \
         -backend-config="resource_group_name=rg-terraformstate"
         echo "Terraform Init Completed............"

@@ -11,7 +11,7 @@ steps:
   - task: TerraformInstaller@1
     displayName: "Install Terraform"
     inputs:
-      terraformVersion: latest
+      terraformVersion: "5.0"
 
   - task: azureCLI@2
     displayName: "Terraform Init"

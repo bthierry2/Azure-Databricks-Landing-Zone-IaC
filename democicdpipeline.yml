@@ -47,7 +47,7 @@ steps:
       scriptLocation: "inlineScript"
       inlineScript: echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform plan -var-file ./environments/dev.tfvars
+        terraform plan -var-file="./environments/dev.tfvars"
         echo "Terraform Plan Completed............"
 
   - task: azureCLI@2
@@ -58,5 +58,5 @@ steps:
       scriptLocation: "inlineScript"
       inlineScript: echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform destroy -var-file ./environments/dev.tfvars -auto-approve
+        terraform destroy -var-file="./environments/dev.tfvars" -auto-approve
         echo "Terraform Apply Completed............"

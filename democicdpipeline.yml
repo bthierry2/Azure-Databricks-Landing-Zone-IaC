@@ -1,0 +1,16 @@
+trigger:
+  - main
+
+pool:
+  vmImage: "ubuntu-latest"
+
+steps:
+  - task: AzureCLI@2
+    inputs:
+      azuresubscription: "IaC App registration"
+      scriptType: bash
+      scriptLocation: "inlineScript"
+      inlineScript: echo "Deploying demo application.. "
+        az account show --output json
+        echo "test completed successfully."
+        az group list --output table

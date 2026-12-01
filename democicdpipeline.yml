@@ -11,7 +11,7 @@ steps:
   - task: TerraformInstaller@1
     displayName: "Install Terraform"
     inputs:
-      terraformVersion: "5.0"
+      terraformVersion: latest
 
   - task: azureCLI@2
     displayName: "Terraform Init"
@@ -58,5 +58,5 @@ steps:
       scriptLocation: "inlineScript"
       inlineScript: echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform apply -var-file ./environments/dev.tfvars -auto-approve
+        terraform destroy -var-file ./environments/dev.tfvars -auto-approve
         echo "Terraform Apply Completed............"

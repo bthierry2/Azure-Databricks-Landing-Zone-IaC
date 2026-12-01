@@ -62,5 +62,5 @@ steps:
       inlineScript: |
         echo "Running Terraform Plan.... "
         cd $(terraformDirectory)
-        terraform destroy -var-file="./environments/dev.tfvars" -auto-approve
+        terraform apply -var-file="./environments/dev.tfvars" -auto-approve
         echo "Terraform Apply Completed............"

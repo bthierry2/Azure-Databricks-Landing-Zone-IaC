@@ -31,6 +31,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Init"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -45,8 +46,22 @@ stages:
                 echo "Terraform Init Completed............"
 
           - task: azureCLI@2
+            displayName: "Terraform Validate"
+            inputs:
+              provider: azurerm
+              azuresubscription: "IaC App registration"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+
+                cd $(terraformDirectory)
+                terraform plan -var-file './environments/dev.tfvars'
+                echo "Terraform Validate completed "
+
+          - task: azureCLI@2
             displayName: "Terraform Plan"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -126,6 +141,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Init"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -142,6 +158,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Validate"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -153,6 +170,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Plan"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -233,6 +251,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Init"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"
@@ -249,6 +268,7 @@ stages:
           - task: azureCLI@2
             displayName: "Terraform Plan"
             inputs:
+              provider: azurerm
               azuresubscription: "IaC App registration"
               scriptType: "bash"
               scriptLocation: "inlineScript"

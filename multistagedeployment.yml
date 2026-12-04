@@ -18,7 +18,7 @@ stages:
       - group: "DEV-TF"
 
     jobs:
-      - job: "Terraform Plan"
+      - job: "Terraform_Plan"
         displayName: "Dev Terraform Plan"
 
         steps:
@@ -124,7 +124,7 @@ stages:
       - group: "TEST-TF"
 
     jobs:
-      - job: "Terraform Plan"
+      - job: "Terraform_Plan"
         displayName: "Test Terraform Plan"
 
         steps:
@@ -231,7 +231,7 @@ stages:
       - group: "PROD-TF"
 
     jobs:
-      - job: "Terraform Plan"
+      - job: "Terraform_Plan"
         displayName: "Prod Terraform Plan"
 
         steps:
@@ -281,7 +281,7 @@ stages:
 
   #### TERRAFORM PROD APPLY
 
-  - stage: Prod_Tf_Plan
+  - stage: Prod_Tf_Apply
     displayName: "Prod - Terraform Apply"
     condition: succeeded('Prod_Tf_Plan')
 

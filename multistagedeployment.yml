@@ -9,8 +9,9 @@ pool:
 variables:
   terraformDirectory: "terraform"
 
+### DEV PLAN
 stages:
-  - stage: "Dev - Terraform Plan"
+  - stage: Dev_Tf_Plan
     displayName: "Dev - Terraform Plan"
     condition: and(ne(variables['build.sourceBranch'], 'refs/heads/test'), ne(variables['build.sourceBranch'], 'refs/heads/prod'))
     variables:
@@ -64,10 +65,10 @@ stages:
                 echo "Initializing Terraform.... "
                 cd $(terraformDirectory)
                 terraform vPlan -var-file './environments/dev.tfvars'
-
-  - stage: "Dev - Terraform Apply"
+  ### DEV APPLY
+  - stage: Dev_Tf_Apply
     displayName: "Dev - Terraform Apply"
-    condition: succeeded('Dev - Terraform Plan')
+    condition: succeeded('Dev_Tf_Plan')
 
     variables:
       - group: "DEV-TF"
@@ -116,7 +117,7 @@ stages:
 
   #### TEST
 
-  - stage: "Test - Terraform Plan"
+  - stage: Test_Tf_Plan
     displayName: "Test - Terraform Plan"
     condition: eq(variables['build.sourceBranch'], 'refs/heads/test')
     variables:
@@ -172,9 +173,9 @@ stages:
                 terraform vPlan -var-file './environments/test.tfvars'
 
   #### TEST TERRAFORM APPLY
-  - stage: "Test - Terraform Apply"
+  - stage: Test_Tf_Apply
     displayName: "Test - Terraform Apply"
-    condition: succeeded('Test - Terraform Plan')
+    condition: succeeded('Test_Tf_Plan')
 
     variables:
       - group: "TEST-TF"
@@ -223,7 +224,7 @@ stages:
 
   #### PROD
 
-  - stage: "Prod - Terraform Plan"
+  - stage: Prod_Tf_Plan
     displayName: "Prod - Terraform Plan"
     condition: eq(variables['build.sourceBranch'], 'refs/heads/prod')
     variables:
@@ -280,9 +281,9 @@ stages:
 
   #### TERRAFORM PROD APPLY
 
-  - stage: "Prod - Terraform Apply"
+  - stage: Prod_Tf_Plan
     displayName: "Prod - Terraform Apply"
-    condition: succeeded('Prod - Terraform Plan')
+    condition: succeeded('Prod_Tf_Plan')
 
     variables:
       - group: "PROD-TF"

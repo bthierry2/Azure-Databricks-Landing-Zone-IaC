@@ -258,17 +258,6 @@ stages:
                 echo "Terraform Init Completed............"
 
           - task: azureCLI@2
-            displayName: "Terraform Validate"
-            inputs:
-              azuresubscription: "IaC App registration"
-              scriptType: "bash"
-              scriptLocation: "inlineScript"
-              inlineScript: |
-                echo "Initializing Terraform.... "
-                cd $(terraformDirectory)
-                terraform validate
-
-          - task: azureCLI@2
             displayName: "Terraform Plan"
             inputs:
               azuresubscription: "IaC App registration"

@@ -1,0 +1,115 @@
+trigger:
+  - dev
+  - test
+  - prod
+
+pool:
+  vmImage: "ubuntu-latest"
+
+variables:
+  terraformDirectory: "terraform"
+
+stages:
+  - stage: "Dev - Terraform Plan"
+    displayName: "Dev - Terraform Plan"
+    condition: and(ne(variables['build.sourceBranch'], 'refs/heads/test'), ne(variables['build.sourceBranch'], 'refs/heads/prod'))
+    variables:
+      - group: "DEV-TF"
+
+    jobs:
+      - job: "Terraform Plan"
+        displayName: "Dev Terraform Plan"
+
+        steps:
+          - checkout: self
+          - task: TerraformInstaller@1
+            displayName: "Install Terraform"
+            inputs:
+              terraformVersion: latest
+
+          - task: azureCLI@2
+            displayName: "Terraform Init"
+            inputs:
+              azuresubscription: "IaC App registration"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                echo "Initializing Terraform.... "
+                cd $(terraformDirectory)
+                terraform init \
+                -backend-config="storage_account_name=$(tfStorageAccount)" \
+                -backend-config="container_name= $(tfContainer)" \
+                -backend-config="key= $(tfStateKey)" \
+                -backend-config="resource_group_name=$(tfResourceGroup)"
+                echo "Terraform Init Completed............"
+
+          - task: azureCLI@2
+            displayName: "Terraform Validate"
+            inputs:
+              azuresubscription: "IaC App registration"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                echo "Initializing Terraform.... "
+                cd $(terraformDirectory)
+                terraform validate
+
+          - task: azureCLI@2
+            displayName: "Terraform Plan"
+            inputs:
+              azuresubscription: "IaC App registration"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                echo "Initializing Terraform.... "
+                cd $(terraformDirectory)
+                terraform vPlan -var-file './environments/dev.tfvars'
+
+  - stage: "Dev - Terraform Apply"
+    displayName: "Dev - Terraform Apply"
+    condition: succeeded('Dev - Terraform Plan')
+
+    variables:
+      - group: "DEV"
+
+    jobs:
+      - deployment: Apply
+        displayName: "Terraform Apply"
+        environment: "DEV"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: TerraformInstaller@1
+                  displayName: "Install Terraform"
+                  inputs:
+                    terraformVersion: "latest"
+
+                - task: azureCLI@2
+                  displayName: "Terraform Init"
+                  inputs:
+                    azureSubscription: "IaC App registration"
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      cd $(terraformDirectory)
+                      terraform init \
+                        -backend-config="storage_account_name=$(tfStorageAccount)" \
+                        -backend-config="container_name= $(tfContainer)" \
+                        -backend-config="key= $(tfStateKey)" \
+                        -backend-config="resource_group_name=$(tfResourceGroup)"
+                        echo "Terraform Init Completed............"
+
+                - task: azureCLI@2
+                  displayName: "Terraform Apply"
+                  inputs:
+                    azureSubscription: "IaC App registration"
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      echo "Starting Terraform Apply..."
+                      cd $(terraformDirectory)
+                      terraform apply -auto-approve -var-file="./environments/dev.tfvars"
+                      echo "Terraform Apply completed successfully."

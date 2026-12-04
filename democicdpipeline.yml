@@ -60,7 +60,7 @@ steps:
       scriptType: bash
       scriptLocation: "inlineScript"
       inlineScript: |
-        echo "Running Terraform Plan.... "
+        echo "Running Terraform Apply.... "
         cd $(terraformDirectory)
         terraform apply -var-file="./environments/dev.tfvars" -auto-approve
         echo "Terraform Apply Completed............"

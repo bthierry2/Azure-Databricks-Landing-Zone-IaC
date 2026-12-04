@@ -40,10 +40,9 @@ stages:
                 cd $(terraformDirectory)
                 terraform init \
                 -backend-config="storage_account_name=$(tfStorageAccount)" \
-                -backend-config="container_name= $(tfContainer)" \
-                -backend-config="key= $(tfStateKey)" \
+                -backend-config="container_name=$(tfContainer)" \
+                -backend-config="key=$(tfStateKey)" \
                 -backend-config="resource_group_name=$(tfResourceGroup)"
-                echo "Terraform Init Completed............"
 
           - task: azureCLI@2
             displayName: "Terraform Validate"
@@ -101,8 +100,8 @@ stages:
                       cd $(terraformDirectory)
                       terraform init \
                         -backend-config="storage_account_name=$(tfStorageAccount)" \
-                        -backend-config="container_name= $(tfContainer)" \
-                        -backend-config="key= $(tfStateKey)" \
+                        -backend-config="container_name=$(tfContainer)" \
+                        -backend-config="key=$(tfStateKey)" \
                         -backend-config="resource_group_name=$(tfResourceGroup)"
                         echo "Terraform Init Completed............"
 
@@ -149,8 +148,8 @@ stages:
                 cd $(terraformDirectory)
                 terraform init \
                 -backend-config="storage_account_name=$(tfStorageAccount)" \
-                -backend-config="container_name= $(tfContainer)" \
-                -backend-config="key= $(tfStateKey)" \
+                -backend-config="container_name=$(tfContainer)" \
+                -backend-config="key=$(tfStateKey)" \
                 -backend-config="resource_group_name=$(tfResourceGroup)"
                 echo "Terraform Init Completed............"
 
@@ -211,8 +210,8 @@ stages:
                       cd $(terraformDirectory)
                       terraform init \
                         -backend-config="storage_account_name=$(tfStorageAccount)" \
-                        -backend-config="container_name= $(tfContainer)" \
-                        -backend-config="key= $(tfStateKey)" \
+                        -backend-config="container_name=$(tfContainer)" \
+                        -backend-config="key=$(tfStateKey)" \
                         -backend-config="resource_group_name=$(tfResourceGroup)"
                         echo "Terraform Init Completed............"
 
@@ -259,8 +258,8 @@ stages:
                 cd $(terraformDirectory)
                 terraform init \
                 -backend-config="storage_account_name=$(tfStorageAccount)" \
-                -backend-config="container_name= $(tfContainer)" \
-                -backend-config="key= $(tfStateKey)" \
+                -backend-config="container_name=$(tfContainer)" \
+                -backend-config="key=$(tfStateKey)" \
                 -backend-config="resource_group_name=$(tfResourceGroup)"
                 echo "Terraform Init Completed............"
 
@@ -310,8 +309,8 @@ stages:
                       cd $(terraformDirectory)
                       terraform init \
                         -backend-config="storage_account_name=$(tfStorageAccount)" \
-                        -backend-config="container_name= $(tfContainer)" \
-                        -backend-config="key= $(tfStateKey)" \
+                        -backend-config="container_name=$(tfContainer)" \
+                        -backend-config="key=$(tfStateKey)" \
                         -backend-config="resource_group_name=$(tfResourceGroup)"
                         echo "Terraform Init Completed............"
 

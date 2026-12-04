@@ -175,7 +175,7 @@ stages:
               inlineScript: |
                 echo "Initializing Terraform.... "
                 cd $(terraformDirectory)
-                terraform plan -var-file ='./environments/test.tfvars'
+                terraform plan -var-file='./environments/test.tfvars'
 
   #### TEST TERRAFORM APPLY
   - stage: Test_Tf_Apply

@@ -66,9 +66,8 @@ stages:
               scriptType: "bash"
               scriptLocation: "inlineScript"
               inlineScript: |
-                echo "Initializing Terraform.... "
                 cd $(terraformDirectory)
-                terraform plan -var-file './environments/dev.tfvars'
+                terraform plan -var-file='./environments/dev.tfvars'
   ### DEV APPLY
   - stage: Dev_Tf_Apply
     displayName: "Dev - Terraform Apply"
@@ -177,7 +176,7 @@ stages:
               inlineScript: |
                 echo "Initializing Terraform.... "
                 cd $(terraformDirectory)
-                terraform plan -var-file './environments/test.tfvars'
+                terraform plan -var-file ='./environments/test.tfvars'
 
   #### TEST TERRAFORM APPLY
   - stage: Test_Tf_Apply
@@ -275,7 +274,7 @@ stages:
               inlineScript: |
                 echo "Initializing Terraform.... "
                 cd $(terraformDirectory)
-                terraform plan -var-file './environments/prod.tfvars'
+                terraform plan -var-file='./environments/prod.tfvars'
 
   #### TERRAFORM PROD APPLY
 

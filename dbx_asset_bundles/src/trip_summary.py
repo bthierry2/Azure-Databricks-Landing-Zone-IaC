@@ -1,3 +1,8 @@
+# Databricks notebook source
+# pyright: reportUndefinedVariable=false
+# Builds a small summary table from Databricks' built-in sample data.
+
+
 catalog = dbutils.widgets.get("catalog")
 schema = dbutils.widgets.get("schema")
 

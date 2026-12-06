@@ -15,7 +15,7 @@ resources:
         - name: catalog
           default: ${var.catalog}
         - name: schema
-          default: ${var.schema}
+          default: ${resources.schemas.project.name}
 
       tasks:
         - task_key: build_summary

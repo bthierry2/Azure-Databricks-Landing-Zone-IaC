@@ -25,7 +25,6 @@ targets:
     default: true
     variables:
       catalog: dbw_azdbxthi_dev
-      schema: ${workspace.current_user.short_name}
 
   test:
     mode: test

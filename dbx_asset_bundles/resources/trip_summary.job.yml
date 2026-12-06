@@ -1,0 +1,23 @@
+# A sample job for dbx_asset_bundles.
+
+resources:
+  schemas:
+    project:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: Tables produced by this bundle.
+
+  jobs:
+    trip_summary:
+      name: trip_summary
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: build_summary
+          notebook_task:
+            notebook_path: ../src/trip_summary.py

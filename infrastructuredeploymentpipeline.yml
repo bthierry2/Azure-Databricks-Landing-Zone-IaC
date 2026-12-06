@@ -1,12 +1,13 @@
 trigger:
-  - dev
-  - test
-  - prod
-
-paths:
-  include:
-    - terraform
-    - infrastructuredeploymentpipeline.yml
+  branches:
+    include:
+      - dev
+      - test
+      - prod
+  paths:
+    include:
+      - terraform
+      - infrastructuredeploymentpipeline.yml
 
 pool:
   vmImage: "ubuntu-latest"

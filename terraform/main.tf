@@ -8,7 +8,7 @@ module "Azure" {
 
 
 module "Databricks" {
-  source      = "./databricks"
+  source      = "./Databricks"
   workload    = var.workload
   environment = var.environment
   location    = var.location

@@ -1,0 +1,114 @@
+trigger:
+  branches:
+    include:
+      - dev
+      - test
+      - prod
+  paths:
+    include:
+      - dbx_asset_bundles
+      - dabsdeploymentpipeline.yml
+
+pool:
+  vmImage: "ubuntu-latest"
+
+variables:
+  bundleDirectory: "dbx_asset_bundles"
+  databricksCliInstaller: "https://raw.githubusercontent.com/databricks/setup-cli/v1.30.0/install.sh"
+
+stages:
+  ### DEV
+  - stage: Dev_Bundle_Deploy
+    displayName: "Dev - Bundle Deploy"
+    condition: and(ne(variables['build.sourceBranch'], 'refs/heads/test'), ne(variables['build.sourceBranch'], 'refs/heads/prod'))
+    variables:
+      bundleTarget: "dev"
+      workspaceName: "dbw-azdbxthi-dev"
+
+    jobs:
+      - deployment: Deploy
+        displayName: "Bundle Deploy"
+        environment: "DEV"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - script: curl -fsSL $(databricksCliInstaller) | sudo sh
+                  displayName: "Install Databricks CLI"
+
+                - task: AzureCLI@2
+                  displayName: "Bundle Validate, Deploy and Run"
+                  inputs:
+                    azureSubscription: "IaC App registration"
+                    useGlobalConfig: true
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      set -e
+                      cd $(bundleDirectory)
+
+  ### TEST
+  - stage: Test_Bundle_Deploy
+    displayName: "Test - Bundle Deploy"
+    condition: eq(variables['build.sourceBranch'], 'refs/heads/test')
+    variables:
+      bundleTarget: "test"
+      workspaceName: "dbw-azdbxthi-test"
+
+    jobs:
+      - deployment: Deploy
+        displayName: "Bundle Deploy"
+        environment: "TEST"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - script: curl -fsSL $(databricksCliInstaller) | sudo sh
+                  displayName: "Install Databricks CLI"
+
+                - task: AzureCLI@2
+                  displayName: "Bundle Validate, Deploy and Run"
+                  inputs:
+                    azureSubscription: "IaC App registration"
+                    useGlobalConfig: true
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      set -e
+                      cd $(bundleDirectory)
+
+  ### PROD
+  - stage: Prod_Bundle_Deploy
+    displayName: "Prod - Bundle Deploy"
+    condition: eq(variables['build.sourceBranch'], 'refs/heads/prod')
+    variables:
+      bundleTarget: "prod"
+      workspaceName: "dbw-azdbxthi-prod"
+
+    jobs:
+      - deployment: Deploy
+        displayName: "Bundle Deploy"
+        environment: "PROD"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - script: curl -fsSL $(databricksCliInstaller) | sudo sh
+                  displayName: "Install Databricks CLI"
+
+                - task: AzureCLI@2
+                  displayName: "Bundle Validate and Deploy"
+                  inputs:
+                    azureSubscription: "IaC App registration"
+                    useGlobalConfig: true
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      set -e
+                      cd $(bundleDirectory)

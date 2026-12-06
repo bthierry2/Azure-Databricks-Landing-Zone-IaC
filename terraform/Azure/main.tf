@@ -12,3 +12,14 @@ module "storage_account" {
   resource_group_name  = module.resource_groups.name
   location             = module.resource_groups.location
 }
+
+module "vnet" {
+  source                = "./modules/network"
+  vnet_name             = local.vnet_name
+  nsg_name              = local.nsg_name
+  host_subnet_name      = local.host_subnet_name
+  container_subnet_name = local.container_subnet_name
+  location              = var.location
+  resource_group_name   = module.resource_groups.name
+  vnet_cidr             = var.vnet_cidr
+}

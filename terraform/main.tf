@@ -7,17 +7,17 @@ module "Azure" {
 }
 
 
-module "databricks" {
+module "Databricks" {
   source      = "./databricks"
   workload    = var.workload
   environment = var.environment
   location    = var.location
 
 
-  resource_group_name                 = module.azure.resource_group_name
-  vnet_id                             = module.azure.vnet_id
-  host_subnet_name                    = module.azure.host_subnet_name
-  container_subnet_name               = module.azure.container_subnet_name
-  host_subnet_nsg_association_id      = module.azure.host_subnet_nsg_association_id
-  container_subnet_nsg_association_id = module.azure.container_subnet_nsg_association_id
+  resource_group_name                 = module.Azure.resource_group_name
+  vnet_id                             = module.Azure.vnet_id
+  host_subnet_name                    = module.Azure.host_subnet_name
+  container_subnet_name               = module.Azure.container_subnet_name
+  host_subnet_nsg_association_id      = module.Azure.host_subnet_nsg_association_id
+  container_subnet_nsg_association_id = module.Azure.container_subnet_nsg_association_id
 }

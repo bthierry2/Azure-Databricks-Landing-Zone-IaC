@@ -1,4 +1,4 @@
-# main.tf
+
 resource "azurerm_virtual_network" "main" {
   name                = var.vnet_name
   location            = var.location
@@ -6,14 +6,14 @@ resource "azurerm_virtual_network" "main" {
   address_space       = [var.vnet_cidr]
 }
 
-# Databricks requires a network security group on both workspace subnets.
+
 resource "azurerm_network_security_group" "workspace" {
   name                = var.nsg_name
   location            = var.location
   resource_group_name = var.resource_group_name
 }
 
-# Cluster VMs get one address in each of these two subnets.
+
 resource "azurerm_subnet" "host" {
   name                            = var.host_subnet_name
   resource_group_name             = var.resource_group_name

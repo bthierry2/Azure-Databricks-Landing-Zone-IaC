@@ -48,6 +48,15 @@ stages:
                     inlineScript: |
                       set -e
                       cd $(bundleDirectory)
+                      workspaceId=$(az resource list --name "$workspace" --resource-type Microsoft.Databricks/workspaces --query "[0].id" -o tsv)
+                      [ -n "$workspaceId" ] || { echo "Workspace $workspace not found"; exit 1; }
+                      export DATABRICKS_AUTH_TYPE=azure-cli
+                      export DATABRICKS_AZURE_RESOURCE_ID=$workspaceId
+                      export DATABRICKS_HOST=https://$(az resource show --ids "$workspaceId" --query properties.workspaceUrl -o tsv)
+
+                      databricks bundle validate -t $(bundleTarget)
+                      databricks bundle deploy -t $(bundleTarget)
+                      databricks bundle run trip_summary -t $(bundleTarget)
 
   ### TEST
   - stage: Test_Bundle_Deploy
@@ -80,6 +89,15 @@ stages:
                     inlineScript: |
                       set -e
                       cd $(bundleDirectory)
+                      workspaceId=$(az resource list --name "$workspace" --resource-type Microsoft.Databricks/workspaces --query "[0].id" -o tsv)
+                      [ -n "$workspaceId" ] || { echo "Workspace $workspace not found"; exit 1; }
+                      export DATABRICKS_AUTH_TYPE=azure-cli
+                      export DATABRICKS_AZURE_RESOURCE_ID=$workspaceId
+                      export DATABRICKS_HOST=https://$(az resource show --ids "$workspaceId" --query properties.workspaceUrl -o tsv)
+
+                      databricks bundle validate -t $(bundleTarget)
+                      databricks bundle deploy -t $(bundleTarget)
+                      databricks bundle run trip_summary -t $(bundleTarget)
 
   ### PROD
   - stage: Prod_Bundle_Deploy
@@ -112,3 +130,11 @@ stages:
                     inlineScript: |
                       set -e
                       cd $(bundleDirectory)
+                      workspaceId=$(az resource list --name "$workspace" --resource-type Microsoft.Databricks/workspaces --query "[0].id" -o tsv)
+                      [ -n "$workspaceId" ] || { echo "Workspace $workspace not found"; exit 1; }
+                      export DATABRICKS_AUTH_TYPE=azure-cli
+                      export DATABRICKS_AZURE_RESOURCE_ID=$workspaceId
+                      export DATABRICKS_HOST=https://$(az resource show --ids "$workspaceId" --query properties.workspaceUrl -o tsv)
+
+                      databricks bundle validate -t $(bundleTarget)
+                      databricks bundle deploy -t $(bundleTarget)

@@ -13,7 +13,7 @@ module "storage_account" {
   location             = module.resource_groups.location
 }
 
-module "vnet" {
+module "network" {
   source                = "./modules/network"
   vnet_name             = local.vnet_name
   nsg_name              = local.nsg_name

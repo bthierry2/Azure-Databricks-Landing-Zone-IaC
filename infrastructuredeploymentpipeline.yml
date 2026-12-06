@@ -3,6 +3,11 @@ trigger:
   - test
   - prod
 
+paths:
+  include:
+    - terraform
+    - infrastructuredeploymentpipeline.yml
+
 pool:
   vmImage: "ubuntu-latest"
 

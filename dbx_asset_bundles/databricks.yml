@@ -27,7 +27,7 @@ targets:
       catalog: dbw_azdbxthi_dev
 
   test:
-    mode: test
+    mode: production
     variables:
       catalog: dbw_azdbxthi_test
       schema: prod

@@ -89,6 +89,8 @@ stages:
                     inlineScript: |
                       set -e
                       cd $(bundleDirectory)
+                      workspace="$(workspaceName)"
+                      [ -n "$workspace" ] || { echo "workspaceName is empty"; exit 1; }
                       workspaceId=$(az resource list --name "$workspace" --resource-type Microsoft.Databricks/workspaces --query "[0].id" -o tsv)
                       [ -n "$workspaceId" ] || { echo "Workspace $workspace not found"; exit 1; }
                       export DATABRICKS_AUTH_TYPE=azure-cli
@@ -130,6 +132,8 @@ stages:
                     inlineScript: |
                       set -e
                       cd $(bundleDirectory)
+                      workspace="$(workspaceName)"
+                      [ -n "$workspace" ] || { echo "workspaceName is empty"; exit 1; }
                       workspaceId=$(az resource list --name "$workspace" --resource-type Microsoft.Databricks/workspaces --query "[0].id" -o tsv)
                       [ -n "$workspaceId" ] || { echo "Workspace $workspace not found"; exit 1; }
                       export DATABRICKS_AUTH_TYPE=azure-cli

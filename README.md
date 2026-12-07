@@ -1,8 +1,11 @@
 # Azure Databricks platform as code
 
-A Databricks on Azure platform deployed with Terraform across three environments (dev, test and prod) through Azure Pipelines, with Declarative Automation Bundles (DABs) deploying the Databricks workloads to each environment.
+Deploys a secure, multi-environment Azure Databricks platform as code with Terraform, following Databricks' Azure Security Reference Architecture and Azure's hub-and-spoke network topology. The hub hosts shared services, while the spokes host the dev, test, and prod environments, each hosting their environment's Databricks workspace. Azure Pipelines promote changes through all three environments, deploying terraform for infrastructure and Declarative Automation Bundles (DABs) for workloads.
+
 
 ## Architecture
+
+![Target architecture: one hub, three spokes](docs/target-architecture.png)
 
 The Azure infrastructure follows Microsoft's hub-and-spoke topology, in which a hub hosts shared services and spokes connect to the hub to use them. Microsoft names development, testing and production environments as a typical use for it, with each environment in its own spoke. The goal is one hub hosting the firewall, private DNS zones and Key Vault, and three spokes hosting the dev, test and prod environments. Each spoke will contain its own virtual network, storage account, access connector and private endpoints, along with that environment's Databricks workspace.
 
@@ -26,7 +29,7 @@ DABs pipeline: triggered by changes to the dbx_asset_bundles directory or to the
 
 ## Today
 
-Architecture: Azure DevOps pipelines deploying Azure Databricks
+Architecture: Azure DevOps pipelines deploying Azure Databricks and initial Databricks Asset Bundles
 
 Each environment has its own:
 

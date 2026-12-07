@@ -37,7 +37,3 @@ targets:
     variables:
       catalog: dbw_azdbxthi_prod
       schema: prod
-
-    permissions:
-      - user_name: bthierry2016@gmail.com
-        level: CAN_MANAGE

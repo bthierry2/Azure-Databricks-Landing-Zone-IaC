@@ -1,23 +1,22 @@
 # Azure Databricks platform as code
 
-Deploys a secure, multi-environment Azure Databricks platform as code with Terraform, following Databricks' Azure Security Reference Architecture and Azure's hub-and-spoke network topology. The hub hosts shared services, while the spokes host the dev, test, and prod environments, each hosting their environment's Databricks workspace. Azure Pipelines promote changes through all three environments, deploying terraform for infrastructure and Declarative Automation Bundles (DABs) for workloads.
-
+Deploys a multi-environment Azure Databricks platform as code with Terraform, following Databricks' Azure Security Reference Architecture and Azure's hub-and-spoke network topology. The hub hosts shared services, while the spokes host the dev, test, and prod environments, each hosting their environment's Databricks workspace. Azure Pipelines promote changes through all three environments, deploying infrastructure defined through terraform and workloads defined through Declarative Automation Bundles (DABs).
 
 ## Architecture
 
-![Target architecture: one hub, three spokes](docs/target-architecture.png)
+![Target architecture: one hub, three spokes](docs/architecture.png)
 
 The Azure infrastructure follows Microsoft's hub-and-spoke topology, in which a hub hosts shared services and spokes connect to the hub to use them. Microsoft names development, testing and production environments as a typical use for it, with each environment in its own spoke. The goal is one hub hosting the firewall, private DNS zones and Key Vault, and three spokes hosting the dev, test and prod environments. Each spoke will contain its own virtual network, storage account, access connector and private endpoints, along with that environment's Databricks workspace.
 
 ## Folder structure
-terraform/                             Azure and Databricks infrastructure
-├── azure/                             Resource group, spoke network, storage
-├── databricks/                        Databricks workspace
-└── environments/                      dev.tfvars, test.tfvars, prod.tfvars
-dbx_asset_bundles/                     Job, schema and notebook, with dev, test and prod targets
-docs/                                  Architecture diagram
-infrastructuredeploymentpipeline.yml   Infrastructure pipeline: Terraform plan and apply
-dabsdeploymentpipeline.yml             DABs pipeline: bundle validate, deploy and run
+terraform/                             
+├── azure/                             
+├── databricks/                        
+└── environments/                      
+dbx_asset_bundles/                     
+docs/                                  
+infrastructuredeploymentpipeline.yml   
+dabsdeploymentpipeline.yml             
 
 
 ## Deployment
